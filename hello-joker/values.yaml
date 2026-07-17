@@ -4,7 +4,7 @@
 
 replicaCount: 3
 image:
-  repository: nginx
+  repository: varunmallya/hello-joker
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
   tag: "8a2b159a"
@@ -37,6 +37,8 @@ securityContext: {}
 service:
   type: ClusterIP
   port: 80
+  # Port the container/application listens on (matches Dockerfile EXPOSE and entrypoint.sh)
+  containerPort: 8083
 ingress:
   enabled: false
   className: ""
